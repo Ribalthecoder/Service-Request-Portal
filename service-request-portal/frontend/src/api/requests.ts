@@ -4,7 +4,8 @@ import type {
   UpdateRequestPayload,
 } from '../types/request';
 
-const BASE_URL = 'http://localhost:3000/requests';
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000';
+const BASE_URL = `${API_URL}/requests`;
 
 export async function getRequests(search?: string): Promise<ServiceRequest[]> {
   const url = search ? `${BASE_URL}?search=${encodeURIComponent(search)}` : BASE_URL;
