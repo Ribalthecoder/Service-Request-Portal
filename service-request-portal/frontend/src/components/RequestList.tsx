@@ -3,6 +3,7 @@ import { IconPencil, IconTrash } from './icons';
 
 interface RequestListProps {
   requests: ServiceRequest[];
+  onView: (id: number) => void;
   onEdit: (id: number) => void;
   onDelete: (id: number) => void;
 }
@@ -28,7 +29,7 @@ const categoryLabels: Record<Category, string> = {
 function titleCase(value: string) {
   return value.charAt(0) + value.slice(1).toLowerCase();
 }
-export default function RequestList({ requests, onEdit, onDelete }: RequestListProps) {
+export default function RequestList({ requests, onView, onEdit, onDelete }: RequestListProps) {
   if (requests.length === 0) {
     return <p className="text-[var(--color-text-muted)] text-sm py-8 text-center">No requests found.</p>;
   }
@@ -48,7 +49,11 @@ export default function RequestList({ requests, onEdit, onDelete }: RequestListP
       </thead>
       <tbody>
         {requests.map((r) => (
-          <tr key={r.id} className="border-b border-[var(--color-border)]">
+          <tr
+            key={r.id}
+            onClick={() => onView(r.id)}
+            className="border-b border-[var(--color-border)] cursor-pointer hover:bg-[var(--color-surface)]"
+          >
             <td className="py-3 font-medium">{r.title}</td>
             <td className="py-3 text-[var(--color-text-muted)]">{categoryLabels[r.category]}</td>
             <td className="py-3">
@@ -68,14 +73,20 @@ export default function RequestList({ requests, onEdit, onDelete }: RequestListP
             <td className="py-3">
               <div className="inline-flex gap-2">
                 <button
-                  onClick={() => onEdit(r.id)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onEdit(r.id);
+                  }}
                   aria-label="Edit request"
                   className="w-8 h-8 inline-flex items-center justify-center rounded-md border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-indigo-300 hover:border-indigo-500/40 transition-colors"
                 >
                   <IconPencil className="w-4 h-4" />
                 </button>
                 <button
-                  onClick={() => onDelete(r.id)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onDelete(r.id);
+                  }}
                   aria-label="Delete request"
                   className="w-8 h-8 inline-flex items-center justify-center rounded-md border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-red-300 hover:border-red-500/40 transition-colors"
                 >
@@ -89,3 +100,7 @@ export default function RequestList({ requests, onEdit, onDelete }: RequestListP
     </table>
   );
 }
+
+
+
+

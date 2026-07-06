@@ -154,7 +154,12 @@ export default function RequestsPage() {
       {loading ? (
         <p className="text-[var(--color-text-muted)] text-sm">Loading...</p>
       ) : (
-       <RequestList requests={filtered} onEdit={(id) => navigate(`/edit/${id}`)} onDelete={setPendingDeleteId} />
+       <RequestList
+         requests={filtered}
+         onView={(id) => navigate(`/requests/${id}`)}
+         onEdit={(id) => navigate(`/edit/${id}`)}
+         onDelete={setPendingDeleteId}
+       />
 
       )}
       <ConfirmDialog
